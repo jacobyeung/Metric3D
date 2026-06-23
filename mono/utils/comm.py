@@ -5,7 +5,11 @@ from .avg_meter import AverageMeter
 from collections import defaultdict, OrderedDict
 import os
 import socket
-from mmcv.utils import collect_env as collect_base_env
+try:
+    from mmcv.utils import collect_env as collect_base_env
+except ImportError:
+    def collect_base_env():
+        return {}
 try:
     from mmcv.utils import get_git_hash
 except:
